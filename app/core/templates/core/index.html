@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10 text-center">
+        <h1 class="display-5 fw-bold mb-1" style="color:#0d1b2a;">Sistema TechBol</h1>
+        <p class="text-muted mb-5">Gestión de Inventario y Ventas</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-people display-4" style="color:#1d3557;"></i>
+                        <h4 class="mt-3 fw-bold">Clientes</h4>
+                        <p class="text-muted">Administra los clientes registrados</p>
+                        <a href="{{ url_for('bp_clientes.index') }}" class="btn btn-tb-primary px-4">
+                            Ver clientes
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-box-seam display-4" style="color:#4cc9f0;"></i>
+                        <h4 class="mt-3 fw-bold">Productos</h4>
+                        <p class="text-muted">Controla el inventario de productos</p>
+                        <a href="{{ url_for('bp_productos.index') }}" class="btn btn-tb-accent px-4">
+                            Ver productos
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-cart3 display-4" style="color:#1d3557;"></i>
+                        <h4 class="mt-3 fw-bold">Pedidos</h4>
+                        <p class="text-muted">Gestiona los pedidos de ventas</p>
+                        <a href="{{ url_for('bp_pedidos.index') }}" class="btn btn-tb-primary px-4">
+                            Ver pedidos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

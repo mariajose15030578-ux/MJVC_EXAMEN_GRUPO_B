@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0" style="color:#0d1b2a;"><i class="bi bi-people me-2"></i>Clientes</h2>
+    <a href="{{ url_for('bp_clientes.create') }}" class="btn btn-tb-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo cliente
+    </a>
+</div>
+{% if clientes %}
+<div class="card shadow border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th>#</th><th>Nombre</th><th>Teléfono</th><th class="text-center">Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for c in clientes %}
+                <tr>
+                    <td class="text-muted">{{ c.id }}</td>
+                    <td class="fw-semibold">{{ c.nombre }}</td>
+                    <td>{{ c.telefono }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('bp_clientes.edit', id=c.id) }}" class="btn btn-sm btn-tb-accent me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form action="{{ url_for('bp_clientes.delete', id=c.id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar a {{ c.nombre }}?')">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info border-0"><i class="bi bi-info-circle me-2"></i>No hay clientes registrados.</div>
+{% endif %}
+{% endblock %}
